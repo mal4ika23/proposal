@@ -1,0 +1,173 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>A Very Important Question ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle,#1a001f,#000);
+overflow:hidden;
+color:white;
+}
+
+/* Glass card */
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 40px rgba(255,0,120,0.5);
+max-width:520px;
+}
+
+/* Typewriter */
+
+.type{
+overflow:hidden;
+white-space:nowrap;
+border-right:3px solid pink;
+width:0;
+animation:typing 4s steps(40,end) forwards,blink .8s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+/* Buttons */
+
+button{
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yes{
+background:#28a745;
+color:white;
+}
+
+#no{
+background:#ff4d4d;
+color:white;
+position:relative;
+}
+
+/* Floating hearts */
+
+.heart{
+position:absolute;
+color:#ff2e63;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+30%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+#result{
+margin-top:20px;
+font-size:22px;
+color:#ff4da6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Hey Ali 💖</h1>
+
+<p class="type">I have a very important question...</p>
+
+<h2>
+Will you go out with me on a date <br>
+14 March 2026, Saturday at 7pm? 😊
+</h2>
+
+<button id="yes">Yes ❤️</button>
+<button id="no">No 😢</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+/* Escaping NO button */
+
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",function(){
+const x=Math.random()*400-200;
+const y=Math.random()*400-200;
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+/* YES button grows bigger */
+
+const yesBtn=document.getElementById("yes");
+
+yesBtn.onclick=function(){
+
+yesBtn.style.transform="scale(1.4)";
+
+document.getElementById("result").innerHTML=
+"🎉 YAY!! I can't wait to see you ❤️";
+
+for(let i=0;i<70;i++){
+createHeart();
+}
+
+};
+
+/* Floating hearts */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+</html>
+```
